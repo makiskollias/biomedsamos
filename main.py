@@ -1,3 +1,4 @@
+import logging
 import os
 import smtplib
 from email.mime.text import MIMEText
@@ -7,6 +8,8 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from fastapi.responses import FileResponse
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI()
 
@@ -53,7 +56,7 @@ async def landing_head():
     return HTMLResponse(content="")
 
 @app.post("/contact")
-async def contact(
+def contact(
     name: str = Form(...),
     phone: str = Form(""),
     email: str = Form(...),
@@ -87,10 +90,11 @@ Email: {email}
     msg["To"] = contact_to
 
     try:
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=10) as server:
             server.login(smtp_user, smtp_password)
             server.send_message(msg)
     except Exception:
+        logger.exception("SMTP failure while sending contact form email")
         return RedirectResponse(url="/?contact_error=1#contact", status_code=303)
 
     return RedirectResponse(url="/?contact_success=1#contact", status_code=303)
