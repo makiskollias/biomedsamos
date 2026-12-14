@@ -515,7 +515,7 @@ h1, h2, h3, p {
 
 /* wishes (seasonal) */
 .wishes {
-  background: var(--color-soft);
+  background: var(--color-bg);
 }
 
 .wishes__text {
