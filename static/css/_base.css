@@ -518,18 +518,10 @@ h1, h2, h3, p {
   background: var(--color-soft);
 }
 
-.wishes__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: center;
-}
-
-.wishes__image {
-  width: 100%;
-  border-radius: 24px;
-  object-fit: cover;
-  aspect-ratio: 4 / 3;
+.wishes__text {
+  max-width: 760px;
+  margin: 0 auto 40px;
+  text-align: center;
 }
 
 .wishes__text h2 {
@@ -542,9 +534,21 @@ h1, h2, h3, p {
   margin: 0 0 12px;
 }
 
+.wishes__gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.wishes__gallery img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
 @media (max-width: 768px) {
-  .wishes__grid {
+  .wishes__gallery {
     grid-template-columns: 1fr;
-    gap: 28px;
   }
 }
